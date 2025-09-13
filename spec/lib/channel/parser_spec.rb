@@ -7,7 +7,7 @@ require_relative '../../../lib/channel/parser'
 describe Channel::Parser do
   context '#parse' do
     let(:channel_mock) { channel_response }
-    let(:response) { described_class.parse(channel_mock).to_dict }
+    let(:response) { described_class.parse(channel_mock) }
 
     it 'parses channel data correctly' do
       expect(response[:title]).to eq 'Google for Developers'

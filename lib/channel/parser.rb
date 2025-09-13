@@ -5,7 +5,7 @@ module Channel
     # @param item [Hash] The raw channel data from the API response
     # @return [Channel::Parser] A new Parser instance initialized with the item
     def self.parse(item)
-      new(item)
+      new(item).to_dict
     end
 
     # Converts the parsed channel data into a dictionary/hash.
