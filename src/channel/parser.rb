@@ -1,0 +1,58 @@
+module Channel
+  class Parser
+
+    def self.parse(item)
+      new(item).to_dict
+    end
+
+    def to_dict
+      {
+        title: title,
+        description: description,
+        thumbnail_url: thumbnail_url
+      }
+    end
+
+    private
+
+    attr_reader :item
+
+    def initialize(item)
+      if item.key?('items') && item['items'].is_a?(Array)
+        @item = item['items'][0]
+      end
+
+      required_keys.each do |key|
+        raise ArgumentError.new("Data doesn't contain required key: #{key}") unless @item.key?(key)
+      end
+    end
+
+    # Returns the title of the item from the snippet hash.
+    #
+    # @return the title of the item
+    def title
+      item['snippet']['title']
+    end
+
+    # Returns the description of the item from the snippet hash.
+    #
+    # @return the description of the item
+    def description
+      item['snippet']['description']
+    end
+
+    # Returns the thumbnail_url of the item from the snippet hash.
+    #
+    # @return the thumbnail_url of the item
+    def thumbnail_url
+      item['snippet']['thumbnails']['default']['url']
+    end
+
+    # Returns the list of required keys for the item.
+    #
+    # @return ["snippet", "statistics"] an array containing the required keys
+    def required_keys
+      ["snippet", "statistics"]
+    end
+  end
+end
