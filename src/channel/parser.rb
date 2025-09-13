@@ -10,7 +10,8 @@ module Channel
         title: title,
         description: description,
         thumbnail_url: thumbnail_url,
-        subscriber_count: subscriber_count
+        subscriber_count: subscriber_count,
+        video_count: video_count,
       }
     end
 
@@ -59,6 +60,10 @@ module Channel
       return "#{(count / 1_000.0).round(1)}K subscribers" if count >= 1_000
 
       '0 subscribers'
+    end
+
+    def video_count
+      return item['statistics']['videoCount'].to_i
     end
 
     # Returns the list of required keys for the item.
