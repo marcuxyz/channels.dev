@@ -9,7 +9,8 @@ module Channel
       {
         title: title,
         description: description,
-        thumbnail_url: thumbnail_url
+        thumbnail_url: thumbnail_url,
+        subscriber_count: subscriber_count
       }
     end
 
@@ -46,6 +47,18 @@ module Channel
     # @return the thumbnail_url of the item
     def thumbnail_url
       item['snippet']['thumbnails']['default']['url']
+    end
+
+    # Returns the number of channel subscribers.
+    #
+    # @return number of subscribers as integer
+    def subscriber_count
+      count = item['statistics']['subscriberCount'].to_i
+
+      return "#{(count / 1_000_000.0).round(1)}M subscribers" if count >= 1_000_000
+      return "#{(count / 1_000.0).round(1)}K subscribers" if count >= 1_000
+
+      '0 subscribers'
     end
 
     # Returns the list of required keys for the item.
