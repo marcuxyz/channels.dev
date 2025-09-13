@@ -27,6 +27,10 @@ describe Channel::Parser do
     it 'has a valid video count' do
       expect(response[:video_count]).to eq 6741
     end
+
+    it 'has a valid custom url' do
+      expect(response[:custom_url]).to eq "@googledevelopers"
+    end
   end
 
   private

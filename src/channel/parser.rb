@@ -12,6 +12,7 @@ module Channel
         thumbnail_url: thumbnail_url,
         subscriber_count: subscriber_count,
         video_count: video_count,
+        custom_url: custom_url
       }
     end
 
@@ -64,6 +65,10 @@ module Channel
 
     def video_count
       return item['statistics']['videoCount'].to_i
+    end
+
+    def custom_url
+      return item['snippet']['customUrl']
     end
 
     # Returns the list of required keys for the item.
