@@ -31,6 +31,10 @@ describe Channel::Parser do
     it 'has a valid custom url' do
       expect(response[:custom_url]).to eq "@googledevelopers"
     end
+
+    it 'has a valid country url' do
+      expect(response[:country]).to eq "US"
+    end
   end
 
   private

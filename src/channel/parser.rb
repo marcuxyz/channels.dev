@@ -12,7 +12,8 @@ module Channel
         thumbnail_url: thumbnail_url,
         subscriber_count: subscriber_count,
         video_count: video_count,
-        custom_url: custom_url
+        custom_url: custom_url,
+        country: country
       }
     end
 
@@ -69,6 +70,10 @@ module Channel
 
     def custom_url
       return item['snippet']['customUrl']
+    end
+
+    def country
+      return item['snippet']['country']
     end
 
     # Returns the list of required keys for the item.
