@@ -35,6 +35,10 @@ describe Channel::Parser do
     it 'has a valid country url' do
       expect(response[:country]).to eq "US"
     end
+
+    it 'has a valid channel id' do
+      expect(response[:channel_id]).to eq "UC_x5XG1OV2P6uZZ5FSM9Ttw"
+    end
   end
 
   private

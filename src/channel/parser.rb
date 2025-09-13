@@ -13,7 +13,8 @@ module Channel
         subscriber_count: subscriber_count,
         video_count: video_count,
         custom_url: custom_url,
-        country: country
+        country: country,
+        channel_id:  channel_id
       }
     end
 
@@ -74,6 +75,10 @@ module Channel
 
     def country
       return item['snippet']['country']
+    end
+
+    def channel_id
+      return item['id']
     end
 
     # Returns the list of required keys for the item.
